@@ -1,16 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
-import 'controllers/auth_controller.dart';
 import 'controllers/cart_controller.dart';
 import 'controllers/order_controller.dart';
-import 'screens/login_screen.dart';
 import 'screens/home_screen.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await GetStorage.init();
-  Get.put(AuthController(), permanent: true);
   Get.put(CartController(), permanent: true);
   Get.put(OrderController(), permanent: true);
   runApp(const App());
@@ -38,11 +35,8 @@ class App extends StatelessWidget {
       title: 'Restaurant Orders',
       debugShowCheckedModeBanner: false,
       theme: theme,
-      initialRoute: '/login',
-      getPages: [
-        GetPage(name: '/login', page: () => const LoginScreen()),
-        GetPage(name: '/home', page: () => const HomeScreen()),
-      ],
+      initialRoute: '/home',
+      getPages: [GetPage(name: '/home', page: () => const HomeScreen())],
     );
   }
 }
